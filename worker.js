@@ -5,27 +5,21 @@ export default {
     const country = request.cf?.country;
     const isPakistan = country === "PK";
 
-    let targetPath = url.pathname.toLowerCase();
-
-    // Homepage
-    if (targetPath === "/") {
-      targetPath = isPakistan ? "/cardis.html" : "/index.html";
+    // Pakistan visitors: homepage serves cardis.html
+    if (
+      isPakistan &&
+      (url.pathname === "/" || url.pathname === "/index.html")
+    ) {
+      const target = new URL("/cardis.html", request.url);
+      return env.ASSETS.fetch(new Request(target, request));
     }
 
-    // Direct cardis access
-    else if (targetPath === "/cardis" || targetPath === "/cardis.html") {
-      targetPath = isPakistan ? "/cardis.html" : "/index.html";
+    // Non-Pakistan visitors: block direct cardis.html access
+    if (!isPakistan && url.pathname === "/cardis.html") {
+      const target = new URL("/index.html", request.url);
+      return env.ASSETS.fetch(new Request(target, request));
     }
 
-    // Other paths remain unchanged
-
-    const targetURL = new URL(url);
-    targetURL.pathname = targetPath;
-
-    const response = await env.ASSETS.fetch(
-      new Request(targetURL.toString(), request)
-    );
-
-    return response;
-  }
+    return env.ASSETS.fetch(request);
+  },
 };
