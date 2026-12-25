@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Disallow: /cardis.html
+Disallow: /cardis
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: meta-externalads
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
+User-agent: meta-webindexer
+Allow: /
